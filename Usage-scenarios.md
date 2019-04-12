@@ -1,5 +1,7 @@
 ZKbProxy doesn't come with performance guarantees, especially for very high traffic scenarios. That being said a small number of consuming clients (<10) should sit quite happily behind it when under a normal kill rate.
 
+There is also no built-in traffic protection or authentication.
+
 ## Scaling out from the proxy
 
 The proxy will sit happily between RedisQ and your consuming application: just configure consuming applications to use the "live stream" HTTP route described [here](https://github.com/jameson2011/zKbProxy/wiki/Web-app-HTTP-routes). All live stream kill messages are distributed to all clients on a at-most-once basis, and in the order by which they were received from RedisQ. 

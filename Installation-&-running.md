@@ -5,11 +5,9 @@ Full binaries are provided in the build artifacts from Appveyor. README.MD has a
 
 ## Dependencies
 
-.NET 4.6.1.
+.NET Core 2.
 
 This has only been tested on Windows Server 2016/10: other platforms have not been tested and therefore aren't supported.
-
-**NOTE:** Mono supports .NET 4.7 (http://www.mono-project.com/docs/about-mono/compatibility/): Linux users may be in luck & feedback is welcome.
 
 Kills are persisted in MongoDB: 3.2.9 is the minimum tested version. 
 
@@ -41,9 +39,9 @@ Run with a local Mongo instance with a specific database & collection, the proxy
 `dotnet zKbProxy.dll run -svr 127.0.0.1 -db zKbKills -col killCollection -port 8080 --liveBuffer 2000`
 
 ## Hosting
-You can either run as a console application from a shell, or through Task Manager. 
+Run as a console application from a shell, or for really cheap-as-chips service run as a scheduled task. 
 
-Task Manager gives you easy background execution, without the hassle of installing services, IIS, etc. If you use Task Manager, set the options to:
+Scheduled tasks give you easy background execution, without the hassle of installing services, IIS, etc. If you use Scheduled Tasks, set the options to:
 * Enable `Start on system startup`
 * Enable `Run whether the user is logged in or not`
 * Disable `Stop the task if it runs longer than...`
