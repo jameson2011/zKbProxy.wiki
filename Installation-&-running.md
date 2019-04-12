@@ -9,7 +9,7 @@ Full binaries are provided in the build artifacts from Appveyor. README.MD has a
 
 This has only been tested on Windows Server 2016/10: other platforms have not been tested and therefore aren't supported.
 
-Kills are optionall persisted. Persistence is provided by MongoDB: 3.2.9 is the minimum tested version. 
+Kills are optionally persisted. Persistence is provided by MongoDB: 3.2.9 is the minimum tested version. 
 
 MongoDB is currently free: you can get a copy at https://www.mongodb.com/download-center#community, installation notes are at https://docs.mongodb.com/tutorials/install-mongodb-on-windows/. Alternatively, you can use a free DB from https://mlab.com/. *Mongo Atlas is currently not supported.*
 
