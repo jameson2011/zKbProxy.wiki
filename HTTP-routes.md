@@ -3,6 +3,8 @@
 
 http://localhost/stats/ - GET - Get the proxy's statistics.
 
+http://localhost/stats/json/ - GET - Get the proxy's statistics in JSON.
+
 http://localhost/kills/ - GET - Get a live stream of kills from zKB.
 
 http://localhost/<i>session_name</i>/kills/ - GET - Get a live stream of kills from zKB for a named session. Session names are user generated.
@@ -35,7 +37,7 @@ Inactive sessions are purged after 180 minutes of inactivity: this timeout can b
 
 Live streaming is simply relaying kills as they are received from RedisQ. The streaming works the same as RedisQ with a fixed 10 second TTL, again without sessions: kills are delivered at-most-once.
 
-The stream's internal buffers are implemented differently to RedisQ. Whereas RedisQ keeps 3 hours of kills per IP address, the proxy uses a global in-memory buffer to retain the latest kills. This count is set by the `--liveBuffer` parameter with a default of 2000 kills. The buffer is a LIFO stack.
+The stream's internal buffers are implemented differently to RedisQ. Whereas RedisQ keeps 3 hours of kills per IP address, the proxy uses a global in-memory buffer to retain the latest kills. This count is set by the `--buffer` parameter with a default of 2000 kills. The buffer is a LIFO stack.
 
 As above kill streams are designated by the stream's name. Just give a new name for a new stream.
 
