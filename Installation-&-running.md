@@ -38,6 +38,33 @@ Run with a local Mongo instance with a specific database & collection, the proxy
 
 `dotnet zKbProxy.dll run -svr 127.0.0.1 -db zKbKills -col killCollection -port 8080 --liveBuffer 2000`
 
+
+### Configuration
+
+Run specifying a configuration file:
+
+`dotnet zKbProxy.dll run --config path_to_config_file`
+
+The configuration file is a standard JSON file with some secret clear text information. For example:
+
+```
+{
+    "mongoServer": "127.0.0.1",
+    "dbName": "zkbproxy",
+    "killsDbCollection": "zkbkills",
+    "sessionsDbCollection": "sessions",
+    "mongoUserName": "username",
+    "mongoPassword": "plain text password - be careful!",
+    "bufferSize": 100000,
+    "killSourceUri": "https://redisq.zkillboard.com/listen.php?ttw=10",
+    "sessionTimeout": "04:00:00",
+    "webServerPort": 80,
+    "noCache": false
+}
+```
+
+Please ensure this file is kept in a secure location!
+
 ## Hosting
 Run as a console application from a shell, or for really cheap-as-chips service run as a scheduled task. 
 
@@ -48,3 +75,28 @@ Scheduled tasks give you easy background execution, without the hassle of instal
 * Set `If the task fails, retry...` options.
 * Set `If the task is already running` to `Do not start a new instance`
 
+
+### Ubuntu daemon
+
+To run on Ubuntu, ensure you have the Dot Net core v 3.1 runtime installed (the full SDK is unnecessary). Create a user/group, and set a unit file like: 
+
+```
+
+[Unit]
+Description=zKB Proxy
+
+[Service]
+WorkingDirectory=/usr/bin/zkbproxy
+ExecStart=/usr/bin/dotnet /usr/bin/zkbproxy/zKbProxy.dll run --config /usr/bin/zkbproxy/zkbproxy.json
+Restart=always
+# Restart service after 10 seconds if the dotnet service crashes:
+RestartSec=10
+KillSignal=SIGINT
+SyslogIdentifier=zkbproxy
+User=zkbservice
+
+[Install]
+WantedBy=multi-user.target
+
+
+```
